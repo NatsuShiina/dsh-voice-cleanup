@@ -1,7 +1,7 @@
 {
   "name": "dsh-voice-cleanup",
-  "version": "0.1.2",
-  "description": "Removes filler words, stutters and repeated phrases from voice-input transcripts",
+  "version": "0.1.3",
+  "description": "Removes filler words, stutters and repeated phrases from voice-input transcripts, and contextually repairs homophone mistakes",
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",
@@ -23,14 +23,17 @@
     "transcript",
     "filler-words",
     "stutter",
+    "homophone",
+    "context-aware",
     "chinese"
   ],
   "scripts": {
-    "test": "node test/cleaner.test.mjs"
+    "test": "node test/cleaner.test.mjs && node test/context.test.mjs"
   },
   "exports": {
     ".": "./index.js",
     "./cleaner": "./cleaner.js",
+    "./context": "./context.js",
     "./package.json": "./package.json",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./locale/*.json": "./locale/*.json"
@@ -38,6 +41,9 @@
   "files": [
     "index.js",
     "cleaner.js",
+    "context.js",
+    "data/*.gz",
+    "data/README.md",
     "cordis.patch.yml",
     "icon.svg",
     "locale/*.json",
