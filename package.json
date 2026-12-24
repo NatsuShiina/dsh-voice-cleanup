@@ -1,0 +1,51 @@
+{
+  "name": "dsh-voice-cleanup",
+  "version": "0.1.2",
+  "description": "Removes filler words, stutters and repeated phrases from voice-input transcripts",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "author": "技Studio",
+  "homepage": "https://github.com/NatsuShiina/dsh-voice-cleanup#readme",
+  "bugs": {
+    "url": "https://github.com/NatsuShiina/dsh-voice-cleanup/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NatsuShiina/dsh-voice-cleanup.git"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "speech-to-text",
+    "transcript",
+    "filler-words",
+    "stutter",
+    "chinese"
+  ],
+  "scripts": {
+    "test": "node test/cleaner.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./cleaner": "./cleaner.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cleaner.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
